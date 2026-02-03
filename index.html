@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>シンプル計算クイズ</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        #question { font-size: 2rem; margin-bottom: 20px; }
+        input { font-size: 1.5rem; width: 100px; text-align: center; }
+        button { font-size: 1.2rem; padding: 5px 20px; cursor: pointer; }
+        #message { margin-top: 20px; font-weight: bold; color: blue; }
+    </style>
+</head>
+<body>
+
+    <h1>計算問題に挑戦！</h1>
+    <div id="question">? + ? =</div>
+    <input type="number" id="answer" placeholder="答え">
+    <button onclick="checkAnswer()">回答する</button>
+    <div id="message"></div>
+
+    <script>
+        let num1, num2, correctAnswer;
+
+        // 新しい問題を作る関数
+        function makeQuestion() {
+            num1 = Math.floor(Math.random() * 10) + 1; // 1~10の乱数
+            num2 = Math.floor(Math.random() * 10) + 1;
+            correctAnswer = num1 + num2;
+            document.getElementById('question').innerText = `${num1} + ${num2} =`;
+            document.getElementById('answer').value = ""; // 入力欄を空に
+        }
+
+        // 答え合わせをする関数
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answer').value);
+            const messageElement = document.getElementById('message');
+
+            if (userAnswer === correctAnswer) {
+                messageElement.innerText = "✨ 正解！お見事！";
+                messageElement.style.color = "green";
+                setTimeout(makeQuestion, 1500); // 1.5秒後に次の問題へ
+            } else {
+                messageElement.innerText = "❌ ざんねん！もう一度。";
+                messageElement.style.color = "red";
+            }
+        }
+
+        // 最初に1問目を作成
+        makeQuestion();
+    </script>
+</body>
+</html>
