@@ -2,13 +2,15 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>シンプル計算クイズ</title>
+    <title>天使と悪魔の計算クイズ</title>
     <style>
-        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
-        #question { font-size: 2rem; margin-bottom: 20px; }
-        input { font-size: 1.5rem; width: 100px; text-align: center; }
-        button { font-size: 1.2rem; padding: 5px 20px; cursor: pointer; }
-        #message { margin-top: 20px; font-weight: bold; color: blue; }
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; background-color: #f0f8ff; }
+        #question { font-size: 3rem; margin-bottom: 20px; font-weight: bold; }
+        input { font-size: 2rem; width: 120px; text-align: center; border-radius: 10px; border: 2px solid #ccc; }
+        button { font-size: 1.5rem; padding: 10px 30px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 10px; }
+        button:hover { background-color: #45a049; }
+        #message { margin-top: 30px; font-size: 4rem; } /* 絵文字を大きく表示 */
+        #feedback-text { font-size: 1.5rem; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -17,36 +19,43 @@
     <div id="question">? + ? =</div>
     <input type="number" id="answer" placeholder="答え">
     <button onclick="checkAnswer()">回答する</button>
+    
     <div id="message"></div>
+    <div id="feedback-text"></div>
 
     <script>
         let num1, num2, correctAnswer;
 
-        // 新しい問題を作る関数
         function makeQuestion() {
-            num1 = Math.floor(Math.random() * 10) + 1; // 1~10の乱数
+            num1 = Math.floor(Math.random() * 10) + 1;
             num2 = Math.floor(Math.random() * 10) + 1;
             correctAnswer = num1 + num2;
             document.getElementById('question').innerText = `${num1} + ${num2} =`;
-            document.getElementById('answer').value = ""; // 入力欄を空に
+            document.getElementById('answer').value = ""; 
+            // 次の問題に行く時にメッセージを消す
+            document.getElementById('message').innerText = "";
+            document.getElementById('feedback-text').innerText = "";
         }
 
-        // 答え合わせをする関数
         function checkAnswer() {
             const userAnswer = parseInt(document.getElementById('answer').value);
             const messageElement = document.getElementById('message');
+            const textElement = document.getElementById('feedback-text');
 
             if (userAnswer === correctAnswer) {
-                messageElement.innerText = "✨ 正解！お見事！";
-                messageElement.style.color = "green";
-                setTimeout(makeQuestion, 1500); // 1.5秒後に次の問題へ
+                // 正解のとき：天使 😇
+                messageElement.innerText = "😇";
+                textElement.innerText = "正解！お見事！";
+                textElement.style.color = "green";
+                setTimeout(makeQuestion, 2000); // 2秒後に次の問題へ
             } else {
-                messageElement.innerText = "❌ ざんねん！もう一度。";
-                messageElement.style.color = "red";
+                // 間違えたとき：悪魔 😈
+                messageElement.innerText = "😈";
+                textElement.innerText = "ざんねん！もう一回！";
+                textElement.style.color = "red";
             }
         }
 
-        // 最初に1問目を作成
         makeQuestion();
     </script>
 </body>
